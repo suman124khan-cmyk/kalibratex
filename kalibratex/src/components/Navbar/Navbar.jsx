@@ -1,106 +1,116 @@
-import { useEffect, useState, useRef } from "react";
-import { gsap } from "gsap";
+import { useEffect, useState } from "react";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import "./Navbar.css";
 
 const links = [
-  { label: "Home",      href: "#home" },
-  { label: "Services",  href: "#services" },
-  { label: "Portfolio", href: "#portfolio" },
-  { label: "About",     href: "#about" },
-  { label: "Contact",   href: "#contact" },
+  { label: "Home",      href: "/",        type: "route" },
+  { label: "Services",  href: "#services", type: "hash" },
+  { label: "Portfolio", href: "#portfolio",type: "hash" },
+  { label: "Pricing",   href: "#pricing",  type: "hash" },
+  { label: "About",     href: "#about",    type: "hash" },
+  { label: "Contact",   href: "/contact",  type: "route" },
 ];
 
 export default function Navbar() {
-  const [scrolled, setScrolled]   = useState(false);
-  const [menuOpen, setMenuOpen]   = useState(false);
-  const [active,   setActive]     = useState("Home");
-  const navRef  = useRef(null);
-  const menuRef = useRef(null);
+  const [scrolled,  setScrolled]  = useState(false);
+  const [menuOpen,  setMenuOpen]  = useState(false);
+  const [active,    setActive]    = useState("Home");
+  const navigate  = useNavigate();
+  const location  = useLocation();
 
-  /* scroll effect */
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60);
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  /* entrance animation */
   useEffect(() => {
-    gsap.from(navRef.current, {
-      y: -80, opacity: 0, duration: 1, ease: "power3.out", delay: 0.2,
-    });
-  }, []);
-
-  /* mobile menu animation */
-  useEffect(() => {
-    if (!menuRef.current) return;
-    if (menuOpen) {
-      gsap.fromTo(menuRef.current,
-        { opacity: 0, y: -20, display: "flex" },
-        { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }
-      );
-    } else {
-      gsap.to(menuRef.current, {
-        opacity: 0, y: -10, duration: 0.25, ease: "power2.in",
-        onComplete: () => { if (menuRef.current) menuRef.current.style.display = "none"; }
-      });
-    }
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
   }, [menuOpen]);
 
+  const handleLink = (link) => {
+    setMenuOpen(false);
+    setActive(link.label);
+    if (link.type === "route") {
+      navigate(link.href);
+    } else {
+      // If not on home page, go home first then scroll
+      if (location.pathname !== "/") {
+        navigate("/");
+        setTimeout(() => {
+          const el = document.querySelector(link.href);
+          if (el) el.scrollIntoView({ behavior: "smooth" });
+        }, 300);
+      } else {
+        const el = document.querySelector(link.href);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  };
+
   return (
-    <nav ref={navRef} className={`navbar ${scrolled ? "scrolled" : ""}`}>
+    <nav className={`navbar ${scrolled ? "scrolled" : ""}`}>
       <div className="container nav-wrapper">
 
         {/* Logo */}
-        <a href="#home" className="logo">
+        <Link to="/" className="logo" onClick={() => { setActive("Home"); setMenuOpen(false); }}>
           <span className="logo-icon">K</span>
           <span className="logo-text">ALIBRATE<span>X</span></span>
-        </a>
+        </Link>
 
         {/* Desktop links */}
         <ul className="nav-links">
           {links.map(l => (
             <li key={l.label}>
-              <a
-                href={l.href}
-                className={active === l.label ? "active" : ""}
-                onClick={() => setActive(l.label)}
+              <button
+                className={`nav-link-btn ${active === l.label ? "active" : ""}`}
+                onClick={() => handleLink(l)}
               >
                 {l.label}
                 <span className="link-dot" />
-              </a>
+              </button>
             </li>
           ))}
         </ul>
 
-        {/* CTA */}
+        {/* Right side */}
         <div className="nav-right">
-          <a href="#contact" className="btn btn-primary nav-cta">Get a Quote</a>
+          <button className="btn btn-primary nav-cta" onClick={() => handleLink({ label:"Contact", href:"/contact", type:"route" })}>
+            Get a Quote
+          </button>
           <button
             className={`hamburger ${menuOpen ? "open" : ""}`}
             onClick={() => setMenuOpen(p => !p)}
-            aria-label="Menu"
+            aria-label="Toggle menu"
           >
             <span /><span /><span />
           </button>
         </div>
       </div>
 
+      {/* Mobile overlay */}
+      {menuOpen && <div className="mobile-overlay" onClick={() => setMenuOpen(false)} />}
+
       {/* Mobile menu */}
-      <div ref={menuRef} className="mobile-menu" style={{ display: "none" }}>
-        {links.map(l => (
-          <a
-            key={l.label}
-            href={l.href}
-            onClick={() => { setActive(l.label); setMenuOpen(false); }}
-            className={active === l.label ? "active" : ""}
+      <div className={`mobile-menu ${menuOpen ? "open" : ""}`}>
+        <div className="mobile-menu-inner">
+          {links.map(l => (
+            <button
+              key={l.label}
+              className={`mobile-nav-btn ${active === l.label ? "active" : ""}`}
+              onClick={() => handleLink(l)}
+            >
+              {l.label}
+            </button>
+          ))}
+          <button
+            className="btn btn-primary mobile-cta"
+            onClick={() => handleLink({ label:"Contact", href:"/contact", type:"route" })}
           >
-            {l.label}
-          </a>
-        ))}
-        <a href="#contact" className="btn btn-primary" style={{ marginTop: "10px" }}>
-          Get a Quote
-        </a>
+            Get a Quote
+          </button>
+        </div>
       </div>
     </nav>
   );

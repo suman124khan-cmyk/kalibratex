@@ -1,26 +1,20 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { projects as allProjects, tags as allTags } from "../../data/projects";
 import "./PortfolioPreview.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const projects = [
-  { title: "Embroidery Work",      category: "Embroidery",   tag: "Brand",   color: "#FF003C", image: "/images/project1.jpg" },
-  { title: "Screen Printing",      category: "Printing",     tag: "Print",   color: "#00F5FF", image: "/images/project2.jpg" },
-  { title: "Logo Design",          category: "Branding",     tag: "Identity",color: "#B400FF", image: "/images/project3.jpg" },
-  { title: "Digital Campaign",     category: "Marketing",    tag: "Digital", color: "#FFD600", image: "/images/project4.jpg" },
-  { title: "UI/UX Redesign",       category: "Design",       tag: "UI/UX",   color: "#00FF94", image: "/images/project5.jpg" },
-  { title: "Packaging Design",     category: "Print",        tag: "Package", color: "#FF6B00", image: "/images/project6.jpg" },
-];
-
-const filters = ["All", "Brand", "Print", "Identity", "Digital", "UI/UX", "Package"];
+const filters = allTags.slice(0, 8); // show first 8 tags on home
 
 export default function PortfolioPreview() {
   const sectionRef  = useRef(null);
   const [active, setActive] = useState("All");
 
-  const filtered = active === "All" ? projects : projects.filter(p => p.tag === active);
+  const allFiltered = active === "All" ? allProjects : allProjects.filter(p => p.tag === active);
+  const filtered = allFiltered.slice(0, 6);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -72,7 +66,7 @@ export default function PortfolioPreview() {
         {/* Grid */}
         <div className="portfolio-grid">
           {filtered.map((p, i) => (
-            <div key={i} className="portfolio-card">
+            <Link to={`/portfolio/${p.id}`} key={p.id} className="portfolio-card" style={{ textDecoration: "none" }}>
               <div className="card-img-wrap">
                 <img
                   src={p.image}
@@ -87,22 +81,22 @@ export default function PortfolioPreview() {
                     {p.category}
                   </span>
                   <h3>{p.title}</h3>
-                  <button className="overlay-view-btn" style={{ borderColor: p.color, color: p.color }}>
+                  <span className="overlay-view-btn" style={{ borderColor: p.color, color: p.color }}>
                     View Project
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                  </button>
+                  </span>
                 </div>
               </div>
               <div className="card-info">
                 <span className="card-tag" style={{ color: p.color }}>{p.tag}</span>
                 <h3 className="card-name">{p.title}</h3>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
 
         <div className="portfolio-cta-row">
-          <a href="#contact" className="btn btn-outline">View All Projects</a>
+          <Link to="/gallery" className="btn btn-outline">View All Projects</Link>
         </div>
       </div>
     </section>

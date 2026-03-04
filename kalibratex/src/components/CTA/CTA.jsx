@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "./CTA.css";
@@ -7,6 +8,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function CTA() {
   const ref = useRef(null);
+
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.from(".cta-inner > *", {
@@ -35,10 +37,10 @@ export default function CTA() {
             with ideas, timeline, and a custom quote.
           </p>
           <div className="cta-buttons">
-            <a href="#contact" className="btn btn-primary cta-btn-main">
+            <Link to="/contact" className="btn btn-primary cta-btn-main">
               Start Your Project
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </a>
+            </Link>
             <a href="mailto:hello@kalibratex.com" className="btn btn-ghost">hello@kalibratex.com</a>
           </div>
         </div>

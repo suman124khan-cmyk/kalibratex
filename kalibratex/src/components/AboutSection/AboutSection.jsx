@@ -40,7 +40,7 @@ export default function AboutSection() {
 
           {/* Left */}
           <div className="about-left">
-            <div className="chip">Who We Are</div>
+            <div className="chip about-chip">Who We Are</div>
             <h2 className="section-title about-heading">
               We Build Brands<br />
               <span className="gradient-text">That Scale.</span>
@@ -55,14 +55,15 @@ export default function AboutSection() {
               craft identities, build digital products, and dominate their markets.
             </p>
             <div className="about-actions">
-              <a href="#contact" className="btn btn-primary">Work With Us</a>
+              <a href="/contact" className="btn btn-primary">Work With Us</a>
               <a href="#portfolio" className="btn btn-ghost">Our Story ↗</a>
             </div>
           </div>
 
           {/* Right visual */}
           <div className="about-visual">
-            <div className="visual-card main-card">
+            <div className="about-accent-top">Brand Design</div>
+            <div className="main-card">
               <div className="visual-orb" />
               <div className="visual-stats-grid">
                 {[["150+","Projects"],["8+","Years"],["40+","Clients"],["98%","Satisfaction"]].map(([v,l],i)=>(
@@ -72,13 +73,14 @@ export default function AboutSection() {
                   </div>
                 ))}
               </div>
-              <div className="visual-badge">
-                <span className="badge-dot" />
-                Currently accepting new projects
+              <div className="visual-footer">
+                <div className="visual-badge">
+                  <span className="badge-dot" />
+                  Currently accepting new projects
+                </div>
               </div>
             </div>
-            <div className="visual-accent accent-1">Brand Design</div>
-            <div className="visual-accent accent-2">Motion & Web</div>
+            <div className="visual-tag-motion">Motion &amp; Web</div>
           </div>
         </div>
 

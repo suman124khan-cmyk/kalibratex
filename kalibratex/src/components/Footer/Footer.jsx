@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import "./Footer.css";
 
 const links = {
@@ -15,10 +16,10 @@ export default function Footer() {
 
           {/* Brand */}
           <div className="footer-brand">
-            <div className="footer-logo">
+            <Link to="/" className="footer-logo">
               <span className="footer-logo-icon">K</span>
               <span className="footer-logo-text">ALIBRATE<span>X</span></span>
-            </div>
+            </Link>
             <p className="footer-tagline">
               Full-service creative agency crafting brands that dominate their markets.
             </p>
@@ -34,7 +35,15 @@ export default function Footer() {
               <h4 className="footer-col-title">{heading}</h4>
               <ul>
                 {items.map(item => (
-                  <li key={item}><a href="#">{item}</a></li>
+                  <li key={item}>
+                    {item === "Contact" ? (
+                      <Link to="/contact">{item}</Link>
+                    ) : item === "Our Work" ? (
+                      <Link to="/gallery">{item}</Link>
+                    ) : (
+                      <a href="#">{item}</a>
+                    )}
+                  </li>
                 ))}
               </ul>
             </div>
@@ -47,7 +56,7 @@ export default function Footer() {
           <div className="footer-bottom-links">
             <a href="#">Privacy Policy</a>
             <a href="#">Terms of Service</a>
-            <a href="#">Cookie Policy</a>
+            <Link to="/contact">Contact</Link>
           </div>
         </div>
       </div>

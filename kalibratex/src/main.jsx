@@ -1,8 +1,17 @@
-import React from "react"
-import ReactDOM from "react-dom/client"
-import App from "./App"
-import "./styles/global.css"
+import React, { useState } from "react";
+import ReactDOM from "react-dom/client";
+import App from "./App";
+import Loader from "./components/Loader/Loader";
+import "./styles/global.css";
 
-ReactDOM.createRoot(document.getElementById("root")).render(
-  <App />
-)
+function Root() {
+  const [loaded, setLoaded] = useState(false);
+  return (
+    <>
+      {!loaded && <Loader onComplete={() => setLoaded(true)} />}
+      <App />
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<Root />);

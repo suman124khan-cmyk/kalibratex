@@ -1,25 +1,24 @@
-
 .portfolio-section { padding: 130px 0; background: #07090f; }
-.portfolio-filters { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 50px; }
-.filter-btn { padding: 8px 20px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); background: transparent; color: #7a8090; font-size: 0.85rem; font-weight: 500; cursor: pointer; transition: all 0.3s ease; }
+.portfolio-filters { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 48px; }
+.filter-btn { padding: 7px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); background: transparent; color: #7a8090; font-size: 0.82rem; font-weight: 500; cursor: pointer; transition: all 0.3s ease; white-space: nowrap; }
 .filter-btn:hover { border-color: rgba(255,0,60,0.4); color: #fff; }
 .filter-btn.active { background: linear-gradient(135deg,#FF003C,#c0002a); border-color: transparent; color: #fff; box-shadow: 0 4px 15px rgba(255,0,60,0.35); }
-.portfolio-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
-.portfolio-card { border-radius: 18px; overflow: hidden; background: #0c0f1a; border: 1px solid rgba(255,255,255,0.05); transition: transform 0.4s ease, box-shadow 0.4s ease; }
+.portfolio-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+.portfolio-card { border-radius: 18px; overflow: hidden; background: #0c0f1a; border: 1px solid rgba(255,255,255,0.05); transition: transform 0.4s ease,box-shadow 0.4s ease; }
 .portfolio-card:hover { transform: translateY(-10px); box-shadow: 0 30px 60px rgba(0,0,0,0.5); }
-.card-img-wrap { position: relative; height: 260px; overflow: hidden; }
+.card-img-wrap { position: relative; height: 240px; overflow: hidden; }
 .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s ease; display: block; }
 .card-img-fallback { display: none; width: 100%; height: 100%; align-items: center; justify-content: center; }
 .portfolio-card:hover .card-img-wrap img { transform: scale(1.08); }
-.card-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(6,8,16,0.95) 0%, rgba(6,8,16,0.3) 60%, transparent 100%); display: flex; flex-direction: column; justify-content: flex-end; padding: 28px; opacity: 0; transition: opacity 0.4s ease; }
+.card-overlay { position: absolute; inset: 0; background: linear-gradient(to top,rgba(6,8,16,0.95) 0%,rgba(6,8,16,0.3) 60%,transparent 100%); display: flex; flex-direction: column; justify-content: flex-end; padding: 24px; opacity: 0; transition: opacity 0.4s ease; }
 .portfolio-card:hover .card-overlay { opacity: 1; }
-.overlay-tag { display: inline-block; padding: 4px 12px; border-radius: 999px; border: 1px solid; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; align-self: flex-start; }
-.card-overlay h3 { color: #fff; font-size: 1.1rem; font-weight: 700; margin-bottom: 14px; }
-.overlay-view-btn { display: inline-flex; align-items: center; gap: 6px; background: transparent; border: 1px solid; border-radius: 999px; padding: 7px 18px; font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; align-self: flex-start; }
-.overlay-view-btn:hover { background: var(--pc); color: #fff !important; border-color: var(--pc); }
-.card-info { padding: 18px 22px; }
-.card-tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
-.card-name { font-size: 1rem; font-weight: 600; color: #e0e0f0; margin-top: 6px; }
-.portfolio-cta-row { text-align: center; margin-top: 60px; }
+.overlay-tag { display: inline-block; padding: 3px 10px; border-radius: 999px; border: 1px solid; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; align-self: flex-start; }
+.card-overlay h3 { color: #fff; font-size: 1rem; font-weight: 700; margin-bottom: 12px; }
+.overlay-view-btn { display: inline-flex; align-items: center; gap: 6px; background: transparent; border: 1px solid; border-radius: 999px; padding: 6px 16px; font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; align-self: flex-start; text-decoration: none; }
+.overlay-view-btn:hover { color: #fff !important; }
+.card-info { padding: 16px 20px; }
+.card-tag { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.card-name { font-size: 0.95rem; font-weight: 600; color: #e0e0f0; margin-top: 5px; }
+.portfolio-cta-row { text-align: center; margin-top: 52px; }
 @media (max-width: 992px) { .portfolio-grid { grid-template-columns: repeat(2,1fr); } }
-@media (max-width: 600px) { .portfolio-grid { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .portfolio-grid { grid-template-columns: 1fr; } .card-img-wrap { height: 200px; } }
